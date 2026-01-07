@@ -1,9 +1,10 @@
-import React from "react";
+function WeatherCard({ data, hasSearched }) {
 
-function WeatherCard({ data }) {
-  if (!data) {
+  if (!hasSearched) return null;
+
+  if (hasSearched && !data) {
     return (
-      <p className="text-gray-300 text-lg mt-4">
+      <p className="text-red-400 text-lg mt-4">
         ❌ No city found
       </p>
     );
@@ -14,7 +15,6 @@ function WeatherCard({ data }) {
       className="
         mt-4 w-80 p-6 rounded-2xl
         text-white shadow-2xl
-        transition-all duration-500 ease-out
         bg-slate-800/90 backdrop-blur-md
       "
     >
@@ -51,7 +51,6 @@ function WeatherCard({ data }) {
         <p>⬇ Min: {Math.round(data.main.temp_min)}°</p>
       </div>
 
-      {/* Divider */}
       <div className="border-t border-gray-600 my-4" />
 
       {/* Extra Info */}
@@ -78,9 +77,9 @@ function WeatherCard({ data }) {
         </div>
 
         <div className="text-center">
-          <p className="text-gray-400">Pressure</p>
+          <p className="text-gray-400">Clouds</p>
           <p className="font-semibold text-white">
-            {data.main.pressure} hPa
+            {data.clouds.all}%
           </p>
         </div>
       </div>
